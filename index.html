@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEGO Reward Page — School Project Demo</title>
+<style>
+  :root { --yellow:#ffd000; --red:#ed0010; --black:#050505; --blue:#647994; }
+  * { box-sizing:border-box; }
+  html { background:#ffd000; }
+  body {
+    margin:0; color:#050505; font-family:Arial, Helvetica, sans-serif;
+    background:
+      radial-gradient(circle, rgba(194,151,0,.38) 0 7px, transparent 8px) 0 0/56px 56px,
+      linear-gradient(#ffe36a, #ffd000 180px, #ffd000);
+  }
+  .shell {
+    width:min(790px, calc(100% - 44px)); margin:92px auto 54px;
+    border:11px solid #000; border-radius:58px; overflow:hidden;
+    background:linear-gradient(110deg,#ffcf00,#ffd500 55%,#ffca00);
+    box-shadow:0 17px 0 #000;
+  }
+  .banner {
+    min-height:98px; display:flex; align-items:center; justify-content:center;
+    padding:20px; text-align:center; background:var(--red); color:#ffd000;
+    border-bottom:11px solid #000; font-weight:900; font-size:clamp(19px,3vw,29px);
+  }
+  main { padding:48px 46px 42px; text-align:center; }
+  .logo {
+    width:140px; height:140px; margin:0 auto 20px; display:grid; place-items:center;
+    background:#e5322d; border:2px solid #000; color:white;
+    font-size:42px; font-weight:1000; font-style:italic; letter-spacing:-4px;
+    text-shadow:-3px -3px #000,3px -3px #000,-3px 3px #000,3px 3px #000,0 0 0 7px #ffd000;
+  }
+  .eyebrow { font-weight:900; letter-spacing:6px; font-size:24px; margin:16px 0 0; }
+  .amount { color:var(--red); font-size:clamp(76px,14vw,132px); line-height:1; font-weight:1000; letter-spacing:-6px; margin:0; }
+  .subhead { font-weight:900; letter-spacing:5px; font-size:25px; margin:32px 0 0; }
+  .intro { color:#6683b8; font-size:clamp(19px,3vw,28px); line-height:1.45; margin:42px 0 0; }
+  h2 { font-size:26px; letter-spacing:6px; margin:82px 0 36px; }
+  .steps { display:grid; gap:28px; text-align:left; }
+  .step {
+    display:flex; align-items:flex-start; gap:30px; padding:30px 34px;
+    min-height:116px; border:6px solid #000; border-radius:34px;
+    background:#fff; box-shadow:9px 10px 0 #000;
+  }
+  .num {
+    flex:0 0 54px; width:54px; height:54px; border:6px solid #000;
+    border-radius:50%; display:grid; place-items:center; color:white;
+    background:#e90013; font-size:24px; font-weight:900;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.24);
+  }
+  .step:nth-child(even) .num { background:#0861c9; }
+  .step h3 { margin:6px 0 0; font-size:23px; line-height:1.35; color:#080d20; }
+  .step p { margin:14px 0 0; color:var(--blue); font-size:22px; line-height:1.55; font-weight:700; }
+  .cta {
+    display:block; text-decoration:none; text-align:center; width:100%; margin:72px auto 0; padding:34px 20px;
+    border:7px solid #000; border-radius:90px; background:var(--red);
+    color:white; font-size:27px; font-weight:1000; letter-spacing:1px;
+    box-shadow:0 11px 0 #8d0000; cursor:not-allowed;
+  }
+  .secure { color:#6683b8; font-size:24px; line-height:1.5; margin:48px auto 0; }
+  .rating { margin:22px auto 0; font-size:25px; font-weight:900; }
+  .stars { display:inline-block; color:#fff; background:#00b88b; border-radius:8px; padding:4px 10px; letter-spacing:3px; }\n  .demo-inline { display:block; margin-top:5px; font-size:11px; letter-spacing:.5px; color:#222; font-weight:700; }\n  summary { list-style:none; cursor:pointer; position:relative; padding-right:34px; }\n  summary::-webkit-details-marker { display:none; }\n  summary::after { content:'⌄'; position:absolute; right:0; top:-5px; font-size:30px; transform:rotate(0deg); }\n  details[open] summary::after { content:'⌃'; }
+  .faq { text-align:left; display:grid; gap:28px; }
+  .faq-item { border:6px solid #000; border-radius:34px; background:#fff; padding:30px 34px; box-shadow:9px 10px 0 #000; }
+  .question { font-size:23px; font-weight:900; color:#080d20; }
+  .answer { font-size:22px; line-height:1.6; color:#393939; margin:24px 0 0; }
+  .disclaimer { margin:76px auto 0; max-width:650px; font-size:23px; line-height:1.7; color:#222; }
+  @media(max-width:600px) {
+    .shell { width:calc(100% - 32px); margin:78px auto 42px; border-width:9px; border-radius:48px; }
+    .banner { min-height:88px; border-bottom-width:9px; }
+    main { padding:42px 22px 34px; }
+    .logo { width:126px; height:126px; }
+    .eyebrow { font-size:20px; letter-spacing:5px; }
+    .subhead { font-size:19px; letter-spacing:4px; }
+    h2 { font-size:22px; letter-spacing:4px; margin:68px 0 32px; }
+    .step { gap:20px; padding:25px 22px; border-width:5px; border-radius:30px; }
+    .num { flex-basis:50px; width:50px; height:50px; }
+    .step h3,.question { font-size:20px; }
+    .step p,.answer { font-size:19px; }
+    .cta { font-size:23px; padding:30px 12px; margin-top:62px; }
+    .secure { font-size:19px; }
+    .rating { font-size:20px; }
+    .faq-item { padding:26px 24px; border-width:5px; }
+    .disclaimer { font-size:19px; margin-top:64px; }
+  }
+</style>
+</head>
+<body>
+  <section class="shell">
+    <div class="banner">1,100+ people already claimed</div>
+    <main>
+      <div class="logo" aria-label="LEGO-style demo logo">LEGO</div>
+      <p class="eyebrow">GET UP TO</p>
+      <p class="amount">$500</p>
+      <p class="subhead">TO SPEND IN STORE</p>
+      <p class="intro">Complete quick registration to reserve your reward.</p>
+
+      <h2>HOW TO CLAIM</h2>
+      <div class="steps">
+        <article class="step"><span class="num">1</span><div><h3>Click the button below</h3></div></article>
+        <article class="step"><span class="num">2</span><div><h3>Enter your basic info</h3></div></article>
+        <article class="step"><span class="num">3</span><div><h3>Complete required offers</h3><p>Finish 4-5 simple offers to begin unlocking your credit.</p></div></article>
+        <article class="step"><span class="num">4</span><div><h3>Claim your reward</h3><p>The more offers you complete, the higher your credit climbs, up to $500.</p></div></article>
+      </div>
+
+      <a class="cta" href="https://giftclick.org/?offer_id=4668&aff_id=4423" target="_blank" rel="noopener noreferrer" aria-label="Claim My Voucher">Claim My Voucher</a>
+      <p class="secure">🔒 SSL Secure · Verified Program · Instant Qualification</p>
+      <p class="rating"><strong>Excellent</strong> <span class="stars">★★★★★</span> <strong>4.9 / 5</strong></p>
+
+      <h2>FREQUENTLY ASKED QUESTIONS</h2>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary class="question">What are offers?</summary>
+          <p class="answer">Offers are sponsored promotions from partner brands like free trials, discount sign-ups, or app downloads. They're how your credit is funded.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary class="question">How many offers do I have to do?</summary>
+          <p class="answer">We recommend completing 4 to 5 offers to qualify. The more you complete, the higher your credit value climbs — up to $500.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary class="question">When will I receive my reward?</summary>
+          <p class="answer">Once your offers are verified, your credit will be delivered to your email within 24–48 hours.</p>
+        </details>
+      </div>
+      <p class="disclaimer">Not sponsored or endorsed by LEGO. Rewards require completing promotional offers. Terms apply.</p>
+    </main>
+  </section>
+</body>
+</html>
